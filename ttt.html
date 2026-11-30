@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cartel de Difusión | Modelo del Aprendizaje Instrumental de Yale</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --navy-950: #09192b;
+      --navy-900: #0f2942;
+      --navy-800: #163a5f;
+      --emerald-600: #059669;
+      --emerald-500: #10b981;
+      --emerald-100: #d1fae5;
+      --amber-500: #f59e0b;
+      --amber-400: #fbbf24;
+      --amber-100: #fef3c7;
+      --coral-500: #ef4444;
+      --coral-100: #fee2e2;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top left, #1e293b, #0f172a);
+      color: var(--slate-900);
+      padding: 20px 14px 48px;
+      line-height: 1.45;
+    }
+
+    /* Barra superior de herramientas (no se imprime) */
+    .toolbar {
+      max-width: 1060px;
+      margin: 0 auto 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 10px 18px;
+      color: var(--white);
+    }
+
+    .toolbar-info {
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toolbar-badge {
+      background: var(--emerald-500);
+      color: var(--navy-950);
+      font-weight: 800;
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 9px;
+      padding: 8px 15px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--amber-400);
+      color: var(--navy-950);
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.15);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    /* Lienzo Principal del Cartel */
+    .poster {
+      max-width: 1060px;
+      margin: 0 auto;
+      background: var(--white);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+      border: 4px solid var(--navy-900);
+      position: relative;
+    }
+
+    /* Encabezado / Gancho Visual */
+    .poster-hero {
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 58%, #064e3b 100%);
+      color: var(--white);
+      padding: 34px 40px 30px;
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.45fr 0.75fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .poster-hero::before {
+      content: "";
+      position: absolute;
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.22), transparent 70%);
+      top: -120px;
+      right: -80px;
+      pointer-events: none;
+    }
+
+    .course-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber-400);
+      margin-bottom: 14px;
+    }
+
+    .hero-hook {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .hero-hook span {
+      color: var(--amber-400);
+      display: block;
+    }
+
+    .hero-subtitle {
+      font-size: 1.06rem;
+      color: #e2e8f0;
+      max-width: 600px;
+      font-weight: 500;
+    }
+
+    .hero-subtitle strong {
+      color: var(--emerald-500);
+    }
+
+    /* Visual lateral del Hero (Imagen web + ilustración vectorial) */
+    .hero-visual-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-visual-box img {
+      width: 115px;
+      height: 115px;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.35));
+      margin-bottom: 8px;
+    }
+
+    .hero-caption {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    /* Franja de Síntesis Teórica (Criterio 1: La teoría en el cartel) */
+    .theory-banner {
+      background: var(--amber-100);
+      border-bottom: 3px solid var(--amber-500);
+      padding: 20px 40px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .theory-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: var(--navy-900);
+      color: var(--amber-400);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 1.35rem;
+      flex-shrink: 0;
+    }
+
+    .theory-banner h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--navy-900);
+      margin-bottom: 4px;
+    }
+
+    .theory-banner p {
+      font-size: 1.02rem;
+      color: var(--slate-900);
+      font-weight: 500;
+    }
+
+    /* Cuerpo en dos columnas */
+    .poster-body {
+      padding: 28px 40px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 28px;
+      background: #f8fafc;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 22px;
+      border: 1px solid var(--slate-200);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .tag-blue {
+      background: #dbeafe;
+      color: var(--navy-900);
+    }
+
+    .tag-green {
+      background: var(--emerald-100);
+      color: #065f46;
+    }
+
+    .card h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+
+    /* Flujo de Yale: Atención -> Comprensión -> Aceptación */
+    .yale-flow {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .flow-step {
+      background: var(--navy-900);
+      color: var(--white);
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+      position: relative;
+    }
+
+    .flow-step .step-num {
+      display: inline-block;
+      background: var(--amber-400);
+      color: var(--navy-950);
+      font-weight: 900;
+      font-size: 0.72rem;
+      width: 22px;
+      height: 22px;
+      line-height: 22px;
+      border-radius: 50%;
+      margin-bottom: 5px;
+    }
+
+    .flow-step strong {
+      display: block;
+      font-size: 0.86rem;
+      letter-spacing: 0.02em;
+    }
+
+    .flow-step span {
+      font-size: 0.74rem;
+      color: #cbd5e1;
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* Los 3 Incentivos de Hovland */
+    .incentive-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .incentive-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--slate-100);
+      padding: 11px 13px;
+      border-radius: 11px;
+      border-left: 4px solid var(--navy-800);
+    }
+
+    .incentive-badge {
+      font-size: 1.2rem;
+      line-height: 1;
+      margin-top: 2px;
+    }
+
+    .incentive-item strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--navy-900);
+    }
+
+    .incentive-item p {
+      font-size: 0.82rem;
+      color: var(--slate-700);
+    }
+
+    /* Caja de utilidad en Psicología Social */
+    .utility-box {
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+      border: 1px solid #93c5fd;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .utility-box h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      color: var(--navy-900);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    .utility-box p {
+      font-size: 0.84rem;
+      color: var(--slate-800);
+    }
+
+    /* Columna Derecha: Caso PVEM e Influencers */
+    .case-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .case-flag {
+      width: 48px;
+      height: 32px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--slate-200);
+      flex-shrink: 0;
+    }
+
+    .case-summary {
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      color: #064e3b;
+      margin-bottom: 14px;
+    }
+
+    .case-summary strong {
+      color: #022c22;
+    }
+
+    .analysis-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .analysis-row {
+      border: 1px solid var(--slate-200);
+      border-radius: 11px;
+      padding: 11px 13px;
+      background: var(--white);
+    }
+
+    .analysis-row-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+      gap: 8px;
+    }
+
+    .analysis-row-head strong {
+      font-size: 0.88rem;
+      color: var(--navy-900);
+    }
+
+    .pill-mini {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--emerald-100);
+      color: #065f46;
+      white-space: nowrap;
+    }
+
+    .pill-alert {
+      background: var(--coral-100);
+      color: #991b1b;
+    }
+
+    .analysis-row p {
+      font-size: 0.82rem;
+      color: var(--slate-700);
+    }
+
+    /* Sección Inferior: Código QR y su Explicación (Criterio 4: 20%) */
+    .qr-footer {
+      background: var(--navy-950);
+      color: var(--white);
+      padding: 26px 40px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 26px;
+      align-items: center;
+      border-top: 4px solid var(--emerald-500);
+    }
+
+    .qr-card {
+      background: var(--white);
+      padding: 14px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      width: 188px;
+    }
+
+    .qr-card:hover {
+      transform: scale(1.03);
+    }
+
+    #qrcode {
+      width: 152px;
+      height: 152px;
+      margin: 0 auto 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #qrcode img, #qrcode canvas {
+      width: 152px !important;
+      height: 152px !important;
+    }
+
+    .qr-scan-cta {
+      background: var(--emerald-600);
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 5px 8px;
+      border-radius: 7px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      display: block;
+    }
+
+    .qr-explanation h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.15rem;
+      color: var(--amber-400);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qr-explanation p {
+      font-size: 0.87rem;
+      color: #e2e8f0;
+      margin-bottom: 10px;
+    }
+
+    .qr-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .qr-mini-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.77rem;
+      color: #cbd5e1;
+    }
+
+    .qr-mini-box strong {
+      color: var(--emerald-500);
+      display: block;
+      margin-bottom: 2px;
+      font-size: 0.8rem;
+    }
+
+    .poster-credits {
+      background: #06111e;
+      color: #94a3b8;
+      padding: 12px 40px;
+      font-size: 0.74rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Modal Interactivo del Código QR */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 25, 43, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--white);
+      max-width: 720px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+      border-top: 6px solid var(--emerald-500);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--slate-200);
+      padding-bottom: 12px;
+    }
+
+    .modal-header h3 {
+      font-family: 'Montserrat', sans-serif;
+      color: var(--navy-900);
+      font-size: 1.25rem;
+    }
+
+    .close-modal {
+      background: var(--slate-100);
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--slate-700);
+    }
+
+    .modal-section {
+      margin-bottom: 16px;
+    }
+
+    .modal-section h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.95rem;
+      color: var(--emerald-600);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .modal-section p, .modal-section li {
+      font-size: 0.9rem;
+      color: var(--slate-700);
+      margin-bottom: 6px;
+    }
+
+    .modal-section ul {
+      padding-left: 18px;
+    }
+
+    @media (max-width: 860px) {
+      .poster-hero,
+      .poster-body,
+      .qr-footer {
+        grid-template-columns: 1fr;
+      }
+      .qr-card {
+        margin: 0 auto;
+      }
+      .qr-highlights {
+        grid-template-columns: 1fr;
+      }
+      .poster-hero, .theory-banner, .poster-body, .qr-footer, .poster-credits {
+        padding-left: 22px;
+        padding-right: 22px;
+      }
+    }
+
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+      }
+      .toolbar, .modal-backdrop {
+        display: none !important;
+      }
+      .poster {
+        box-shadow: none;
+        border-radius: 0;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de controles interactivos -->
+  <div class="toolbar">
+    <div class="toolbar-info">
+      <span class="toolbar-badge">Psicología Social</span>
+      <span>Cartel de Difusión Científica • Modelo del Aprendizaje Instrumental de Yale</span>
+    </div>
+    <div class="toolbar-actions">
+      <button class="btn btn-secondary" onclick="openQrModal()">🔍 Ver contenido ampliado del QR</button>
+      <button class="btn btn-primary" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+    </div>
+  </div>
+
+  <!-- CARTEL DE DIFUSIÓN -->
+  <main class="poster" id="cartel">
+
+    <!-- 1. MENSAJE DE DIFUSIÓN / GANCHO VISUAL (15%) -->
+    <header class="poster-hero">
+      <div>
+        <div class="course-pill">Psicología Social • Comunicación y Persuasión</div>
+        <h1 class="hero-hook">
+          ¿Opinión propia o
+          <span>incentivo anticipado?</span>
+        </h1>
+        <p class="hero-subtitle">
+          Descubre cómo el <strong>Modelo del Aprendizaje Instrumental de Yale</strong> explica la persuasión masiva y por qué falló la campaña de <em>influencers</em> del Partido Verde.
+        </p>
+      </div>
+
+      <div class="hero-visual-box">
+        <!-- Imagen web de Wikimedia Commons con respaldo vectorial automático -->
+        <img
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/HD@DH.nrw_Megafon_2.svg"
+          alt="Ilustración de megáfono y difusión persuasiva"
+          onerror="this.style.display='none'; document.getElementById('fallback-megaphone').style.display='block';"
+        />
+        <svg id="fallback-megaphone" style="display:none; width:115px; height:115px; margin:0 auto 8px;" viewBox="0 0 120 120" fill="none">
+          <circle cx="60" cy="60" r="54" fill="#10b981" fill-opacity="0.18"/>
+          <path d="M28 52H46L82 32V88L46 68H28V52Z" fill="#fbbf24"/>
+          <path d="M46 68L54 92H43L36 68H46Z" fill="#10b981"/>
+          <path d="M90 46C96 52 96 68 90 74" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+          <path d="M98 38C108 49 108 71 98 82" stroke="#10b981" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <div class="hero-caption">Escanea el QR abajo para explorar la evidencia experimental</div>
+      </div>
+    </header>
+
+    <!-- 2. LA TEORÍA EN EL CARTEL (20%) -->
+    <section class="theory-banner" aria-label="Idea central de la teoría">
+      <div class="theory-icon">YALE</div>
+      <div>
+        <h2>Idea central y autor principal</h2>
+        <p>
+          Propuesto por <strong>Carl Hovland</strong> y sus colegas de la Universidad de Yale (1953–1960), el <strong>modelo del aprendizaje instrumental</strong> sostiene que una opinión o actitud se vuelve habitual cuando su expresión o repetición interna (<em>rehearsal</em>) va seguida por la anticipación de un refuerzo positivo llamado <strong>incentivo</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. CUERPO CENTRAL: MECANISMO TEÓRICO Y APLICABILIDAD (30%) -->
+    <div class="poster-body">
+
+      <!-- Columna Izquierda: Fundamentos del Modelo de Yale -->
+      <section class="card">
+        <span class="section-tag tag-blue">Base Teórica (Hovland y cols.)</span>
+        <h3>¿Cómo se logra el cambio de actitud?</h3>
+
+        <div class="yale-flow">
+          <div class="flow-step">
+            <span class="step-num">1</span>
+            <strong>Atención</strong>
+            <span>Captar el foco del auditorio</span>
+          </div>
+          <div class="flow-step">
+            <span class="step-num">2</span>
+            <strong>Comprensión</strong>
+            <span>Claridad del mensaje</span>
+          </div>
+          <div class="flow-step">
+            <span class="step-num">3</span>
+            <strong>Aceptación</strong>
+            <span>Guiada por incentivos</span>
+          </div>
+        </div>
+
+        <div class="incentive-list">
+          <div class="incentive-item">
+            <span class="incentive-badge">💰</span>
+            <div>
+              <strong>1. Ganancia directa</strong>
+              <p>Beneficios tangibles como dinero, salud o seguridad al modificar la actitud.</p>
+            </div>
+          </div>
+          <div class="incentive-item">
+            <span class="incentive-badge">🤝</span>
+            <div>
+              <strong>2. Aprobación social y prestigio</strong>
+              <p>Aceptación grupal al adoptar actitudes de grupos o individuos respetados.</p>
+            </div>
+          </div>
+          <div class="incentive-item">
+            <span class="incentive-badge">🧭</span>
+            <div>
+              <strong>3. Autoaprobación</strong>
+              <p>Sentir que se actúa correctamente y que se es tratado con respeto, sin manipulación.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="utility-box">
+          <h4>¿Para qué sirve en la Psicología Social?</h4>
+          <p>
+            Permite analizar y predecir cómo la <strong>credibilidad del comunicador</strong>, la estructura de la comunicación y los <strong>incentivos anticipados</strong> modifican actitudes colectivas o generan resistencia cuando el público detecta manipulación.
+          </p>
+        </div>
+      </section>
+
+      <!-- Columna Derecha: Aplicabilidad al caso del Partido Verde -->
+      <section class="card">
+        <div class="case-header">
+          <div>
+            <span class="section-tag tag-green">Aplicabilidad en Caso Real</span>
+            <h3>Caso Partido Verde (PVEM) e <em>Influencers</em></h3>
+          </div>
+          <img
+            class="case-flag"
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Flag_of_Mexico.svg/320px-Flag_of_Mexico.svg.png"
+            alt="Bandera de México"
+            onerror="this.style.display='none';"
+          />
+        </div>
+
+        <div class="case-summary">
+          <strong>El hecho (Elecciones México 2021 / 2024):</strong> El PVEM pagó aprox. <strong>1 millón de dólares (~20 mdp)</strong> a más de <strong>90–104 <em>influencers</em> y celebridades</strong> para difundir propaganda coordinada en plena <strong>veda electoral</strong>, ocultando el pago. El INE y el TEPJF confirmaron la ilegalidad con multas millonarias.
+        </div>
+
+        <div class="analysis-grid">
+          <div class="analysis-row">
+            <div class="analysis-row-head">
+              <strong>Incentivo de ganancia directa en emisores</strong>
+              <span class="pill-mini">Comunicador</span>
+            </div>
+            <p>
+              El pago económico (incentivo directo) motivó a los <em>influencers</em> a improvisar y repetir activamente argumentos favorables al partido (desempeño de rol incentivado; Janis y Gilmore, 1965).
+            </p>
+          </div>
+
+          <div class="analysis-row">
+            <div class="analysis-row-head">
+              <strong>Atención en veda + Aprobación social</strong>
+              <span class="pill-mini">Comunicación y Auditorio</span>
+            </div>
+            <p>
+              Sin competencia electoral en veda, captaron la <strong>atención</strong> y apelaron a la <strong>aceptación grupal</strong> y conformidad con figuras admiradas mediante conclusiones atrayentes y unilaterales.
+            </p>
+          </div>
+
+          <div class="analysis-row">
+            <div class="analysis-row-head">
+              <strong>¿Por qué fracasó persuasivamente al descubrirse?</strong>
+              <span class="pill-mini pill-alert">Efecto Resistencia</span>
+            </div>
+            <p>
+              Al revelarse el pago oculto, se desplomó la <strong>credibilidad del comunicador</strong>. Según <strong>Janis y Gilmore (1965)</strong> y <strong>Rosenberg (1965)</strong>, percibir un patrocinio comercializado y sentirse manejado daña la <strong>autoaprobación</strong> y activa desconfianza e incentivos negativos que bloquean el cambio de actitud.
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- 4. CÓDIGO QR Y SU EXPLICACIÓN (20%) -->
+    <footer class="qr-footer">
+      <div class="qr-card" onclick="openQrModal()" title="Haz clic o escanea con tu cámara para profundizar">
+        <div id="qrcode"></div>
+        <span class="qr-scan-cta">📲 Escanea o haz clic</span>
+      </div>
+
+      <div class="qr-explanation">
+        <h3>
+          <span>🔬</span>
+          Profundización Teórica y Análisis del Caso (Contenido del QR)
+        </h3>
+        <p>
+          Al escanear el código QR (o hacer clic sobre él) accederás a la resolución oficial del <strong>TEPJF (SUP-REP-353/2021)</strong> y a la ficha completa sobre cómo <strong>Carl Hovland, Irving Janis, Harold Kelley y Milton Rosenberg</strong> demostraron experimentalmente las condiciones que hacen exitosa o fallida la persuasión:
+        </p>
+        <div class="qr-highlights">
+          <div class="qr-mini-box">
+            <strong>Credibilidad y Cambio</strong>
+            El cambio actitudinal aumenta solo cuando la credibilidad del comunicador es alta; si es baja, el intento persuasivo pierde eficacia.
+          </div>
+          <div class="qr-mini-box">
+            <strong>Patrocinador Negativo</strong>
+            Janis y Gilmore (1965) probaron que una defensa obviamente comercializada reduce la persuasión frente a una de bienestar público.
+          </div>
+          <div class="qr-mini-box">
+            <strong>Desconfianza y Evaluación</strong>
+            Rosenberg (1965) halló que cuando el sujeto sospecha manipulación del promotor, surge autodefensa y resistencia actitudinal.
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <div class="poster-credits">
+      <span>Fuente teórica: Deutsch, M. y Krauss, R. M. — Cap. 4: <em>Las teorías del refuerzo (Universidad de Yale)</em>, pp. 90–94.</span>
+      <span>Caso empírico: Resolución INE / Sala Superior TEPJF (2021) • Propaganda en veda electoral (PVEM).</span>
+    </div>
+  </main>
+
+  <!-- MODAL INTERACTIVO DE PROFUNDIZACIÓN DEL QR -->
+  <div class="modal-backdrop" id="qrModal" onclick="closeQrModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <span class="section-tag tag-blue">Módulo Digital del Código QR</span>
+          <h3>Profundización: Modelo de Yale y Caso PVEM</h3>
+        </div>
+        <button class="close-modal" onclick="closeQrModal()">✕</button>
+      </div>
+
+      <div class="modal-section">
+        <h4>1. Autores y Fundamentos del Programa de Yale</h4>
+        <p>
+          <strong>Carl Hovland</strong> y sus colaboradores en la Universidad de Yale (<em>Hovland, Lumsdaine y Sheffield, 1959; Hovland, Janis y Kelley, 1953; Hovland y Rosenberg, 1960</em>) desarrollaron el <strong>modelo del aprendizaje instrumental</strong> inspirados en los principios de Hull y de Miller y Dollard.
+        </p>
+        <ul>
+          <li><strong>Opinión vs. Actitud:</strong> Una opinión es una predicción o juicio habitual; una actitud es una orientación valorativa habitual. Ambas se fortalecen cuando su expresión o repetición interna (<em>rehearsal</em>) se asocia con un <strong>incentivo</strong> (refuerzo anticipado).</li>
+          <li><strong>Variables experimentales:</strong> Estudiaron sistemáticamente las características del <em>comunicador</em> (credibilidad, monto de cambio defendido), la <em>comunicación</em> (unilateralidad, claridad de conclusiones atrayentes, tipo de incentivo, orden de argumentos e inoculación) y el <em>auditorio</em> (disposiciones personales, conformidad grupal y rol activo o pasivo).</li>
+        </ul>
+      </div>
+
+      <div class="modal-section">
+        <h4>2. Controversia sobre Incentivos: Janis &amp; Gilmore (1965) y Rosenberg (1965)</h4>
+        <p>
+          Frente a la teoría de la disonancia cognitiva, el aprendizaje instrumental predice que un <strong>incentivo positivo importante</strong> facilita más el cambio actitudinal que uno pequeño (Rosenberg, 1965). Sin embargo:
+        </p>
+        <ul>
+          <li><strong>Janis y Gilmore (1965)</strong> demostraron que cuando el patrocinador que asigna el rol es percibido negativamente (p. ej., una defensa <em>obviamente comercializada</em> frente al bienestar público), se activan incentivos negativos que interfieren con la persuasión.</li>
+          <li><strong>Rosenberg (1965)</strong> evidenció que si la recompensa o el contexto despiertan sospecha y desconfianza hacia quien promueve el mensaje, surge resistencia y autodefensa en el auditorio.</li>
+        </ul>
+      </div>
+
+      <div class="modal-section">
+        <h4>3. Aplicabilidad Directa al Caso PVEM – Influencers (2021)</h4>
+        <p>
+          El Partido Verde pagó alrededor de 1 millón de dólares a más de 90–104 celebridades e <em>influencers</em> para emitir mensajes de apoyo durante la veda electoral del 6 de junio de 2021:
+        </p>
+        <ul>
+          <li><strong>Estrategia inicial:</strong> Aprovechar la credibilidad previa de los creadores de contenido, la conformidad grupal de sus seguidores y mensajes unilaterales con conclusiones atrayentes.</li>
+          <li><strong>Ruptura del proceso persuasivo:</strong> Al hacerse público que eran menciones pagadas y violatorias de la ley electoral, la percepción de una defensa comercializada y de engaño destruyó la credibilidad de los emisores y vulneró la autoaprobación del público, provocando rechazo social y sanciones confirmadas por el INE y el TEPJF.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Generación del Código QR funcional
+    document.addEventListener("DOMContentLoaded", function () {
+      const qrContainer = document.getElementById("qrcode");
+      const targetUrl = "https://www.te.gob.mx/front3/bulletins/detail/4205/0";
+
+      if (typeof QRCode !== "undefined") {
+        new QRCode(qrContainer, {
+          text: targetUrl,
+          width: 152,
+          height: 152,
+          colorDark: "#09192b",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      } else {
+        // Respaldo SVG vectorial en caso de entorno sin acceso a CDN
+        qrContainer.innerHTML = `
+          <svg viewBox="0 0 100 100" width="152" height="152">
+            <rect width="100" height="100" fill="#ffffff"/>
+            <rect x="8" y="8" width="26" height="26" fill="none" stroke="#09192b" stroke-width="5"/>
+            <rect x="15" y="15" width="12" height="12" fill="#09192b"/>
+            <rect x="66" y="8" width="26" height="26" fill="none" stroke="#09192b" stroke-width="5"/>
+            <rect x="73" y="15" width="12" height="12" fill="#09192b"/>
+            <rect x="8" y="66" width="26" height="26" fill="none" stroke="#09192b" stroke-width="5"/>
+            <rect x="15" y="73" width="12" height="12" fill="#09192b"/>
+            <rect x="42" y="12" width="8" height="8" fill="#09192b"/>
+            <rect x="42" y="28" width="14" height="8" fill="#09192b"/>
+            <rect x="12" y="44" width="16" height="8" fill="#09192b"/>
+            <rect x="38" y="44" width="22" height="12" fill="#059669"/>
+            <rect x="68" y="44" width="20" height="8" fill="#09192b"/>
+            <rect x="44" y="66" width="10" height="22" fill="#09192b"/>
+            <rect x="62" y="64" width="12" height="12" fill="#09192b"/>
+            <rect x="78" y="76" width="14" height="14" fill="#09192b"/>
+          </svg>`;
+      }
+    });
+
+    function openQrModal() {
+      document.getElementById("qrModal").classList.add("active");
+    }
+
+    function closeQrModal() {
+      document.getElementById("qrModal").classList.remove("active");
+    }
+  </script>
+</body>
+</html>
